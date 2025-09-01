@@ -1,0 +1,95 @@
+### Test API Endpoints for Student Management System
+
+### 1. Health Check
+GET http://localhost:8080/health
+
+### 2. Create Teacher Account
+POST http://localhost:8080/api/signup
+Content-Type: application/json
+
+{
+  "username": "teacher1",
+  "email": "teacher1@school.com",
+  "password": "password123",
+  "first_name": "John",
+  "last_name": "Doe",
+  "role": "teacher",
+  "course_id": 1
+}
+
+### 3. Create Student Account
+POST http://localhost:8080/api/signup
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "email": "student1@school.com",
+  "password": "password123",
+  "first_name": "Jane",
+  "last_name": "Smith",
+  "role": "student"
+}
+
+### 4. Teacher Login
+POST http://localhost:8080/api/login
+Content-Type: application/json
+
+{
+  "username": "teacher1",
+  "password": "password123"
+}
+
+### 5. Student Login
+POST http://localhost:8080/api/login
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "password": "password123"
+}
+
+### 6. Add Grade (Teacher) - Replace YOUR_JWT_TOKEN with actual token
+POST http://localhost:8080/api/teacher/grades
+Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json
+
+{
+  "student_id": 2,
+  "course_id": 1,
+  "score": 85,
+  "max_score": 100,
+  "type": "quiz",
+  "comments": "Good work!"
+}
+
+### 7. Mark Attendance (Teacher) - Replace YOUR_JWT_TOKEN with actual token
+POST http://localhost:8080/api/teacher/attendance
+Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json
+
+{
+  "student_id": 2,
+  "course_id": 1,
+  "date": "2024-01-15",
+  "status": "present"
+}
+
+### 8. View Student Grades (Student) - Replace YOUR_JWT_TOKEN with actual token
+GET http://localhost:8080/api/student/grades/2
+Authorization: Bearer YOUR_JWT_TOKEN
+
+### 9. View Student Attendance (Student) - Replace YOUR_JWT_TOKEN with actual token
+GET http://localhost:8080/api/student/attendance/2
+Authorization: Bearer YOUR_JWT_TOKEN
+
+### 10. View Course Grades (Teacher) - Replace YOUR_JWT_TOKEN with actual token
+GET http://localhost:8080/api/teacher/grades/course/1
+Authorization: Bearer YOUR_JWT_TOKEN
+
+### 11. View Course Attendance (Teacher) - Replace YOUR_JWT_TOKEN with actual token
+GET http://localhost:8080/api/teacher/attendance/course/1
+Authorization: Bearer YOUR_JWT_TOKEN
+
+### 12. Get User Profile - Replace YOUR_JWT_TOKEN with actual token
+GET http://localhost:8080/api/profile
+Authorization: Bearer YOUR_JWT_TOKEN
